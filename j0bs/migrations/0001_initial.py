@@ -3,7 +3,7 @@
 from django.conf import settings
 from django.db import migrations, models
 import django.db.models.deletion
-import jobs.models
+import j0bs.models
 
 
 class Migration(migrations.Migration):
@@ -32,8 +32,8 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('applied_date', models.DateTimeField(auto_now_add=True)),
-                ('resume', models.FileField(upload_to='resumes/', validators=[jobs.models.validate_resume_file])),
-                ('job', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='jobs.job')),
+                ('resume', models.FileField(upload_to='resumes/', validators=[j0bs.models.validate_resume_file])),
+                ('job', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='j0bs.job')),
                 ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
             ],
         ),

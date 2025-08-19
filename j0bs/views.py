@@ -9,12 +9,12 @@ from .forms import JobForm
 from django.http import HttpResponse
 
 def jobs_list(request):
-    return render(request, 'jobs/jobs_list.html')
+    return render(request, 'j0bs/j0bs_list.html')
 
     if query:
-        jobs = jobs.filter(
-            Q(job_title__icontains=query) |
-            Q(job_description__icontains=query) |
+        j0bs = j0bs.filter(
+            Q(j0bs=query) |
+            Q(j0b_description__icontains=query) |
             Q(location__icontains=query)
         )
 
@@ -39,7 +39,7 @@ def job_detail(request, pk):
 class JobUpdateView(UpdateView):
     model = Job
     form_class = JobForm
-    template_name = 'jobs/job_update.html'
+    template_name = 'j0bs/j0b_update.html'
     success_url = reverse_lazy('job_list')
 
     def dispatch(self, request, *args, **kwargs):

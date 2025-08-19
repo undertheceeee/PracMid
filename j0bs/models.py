@@ -26,7 +26,7 @@ def validate_resume_file(value):
 
 class JobApplication(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    job = models.ForeignKey(Job, on_delete=models.CASCADE)
+    job = models.ForeignKey('j0bs.Job', on_delete=models.CASCADE)
     applied_date = models.DateTimeField(auto_now_add=True)
     resume = models.FileField(upload_to="resumes/", validators=[validate_resume_file])
 
