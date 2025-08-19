@@ -8,17 +8,33 @@ from .models import Job, JobApplication
 from .forms import JobForm
 from django.http import HttpResponse
 
-def jobs_list(request):
-    return render(request, 'j0bs/j0bs_list.html')
 
+
+def jobs_list(request):
+    """
+    Renders a list of job postings, with the ability to filter.
+    """
+    # Start with all job objects.
+    jobs = Job.objects.all()
+
+    # Get the search query from the request's GET parameters.
+    query = request.GET.get('q')
+
+    # If there is a search query, filter the jobs queryset.
     if query:
-        j0bs = j0bs.filter(
-            Q(j0bs=query) |
-            Q(j0b_description__icontains=query) |
+        jobs = jobs.filter(
+            Q(job_title__icontains=query) |
+            Q(job_description__icontains=query) |
             Q(location__icontains=query)
         )
 
-    return render(request, 'jobs/jobs_list.html', {'jobs': jobs})
+    # Create the context dictionary.
+    context = {
+        'jobs': jobs
+    }
+
+    # Render the template with the filtered jobs list.
+    return render(request, 'j0bs/j0bs_list.html', context)
 
 @login_required(login_url='/admin/login/')
 def job_detail(request, pk):
